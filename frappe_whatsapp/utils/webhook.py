@@ -299,6 +299,8 @@ def update_message_status(data):
 	status = data['statuses'][0]['status']
 	conversation = data['statuses'][0].get('conversation', {}).get('id')
 	name = frappe.db.get_value("WhatsApp Message", filters={"message_id": id})
+	if not name:
+		return
 
 	doc = frappe.get_doc("WhatsApp Message", name)
 	doc.status = status

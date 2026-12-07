@@ -264,7 +264,7 @@ class WhatsAppMessage(Document):
                             "type": "document",
                             "document": {
                                 "link": url,
-                                "filename": "document.pdf"  # should be configurable
+                                "filename": self.flags.get("attach_name") or "document.pdf"
                             }
                         }]
                     })
